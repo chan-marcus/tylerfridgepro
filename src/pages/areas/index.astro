@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config/site';
 import { CITIES } from '../../data/cities';
+import { evenCols } from '../../lib/grid';
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -27,7 +28,7 @@ const breadcrumb = {
   </section>
   <section>
     <div class="wrap">
-      <div class="card-grid">
+      <div class={`card-grid ${evenCols(CITIES.length)}`}>
         {CITIES.map((c) => (
           <a class="card" href={`/areas/${c.slug}/`}>
             <h3>{c.name}</h3>

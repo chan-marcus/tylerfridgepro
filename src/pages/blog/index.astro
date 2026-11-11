@@ -42,8 +42,19 @@ const posts = (await getCollection('blog')).sort(
     margin-top: 2.5rem;
     display: grid;
     gap: 1.4rem;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: 1fr;
     align-items: start;
+  }
+  /* Rows always end full (even card grids): when the count doesn't divide,
+     the newest post takes the leftover space, full width or two columns. */
+  @media (min-width: 750px) and (max-width: 1119.98px) {
+    .post-list { grid-template-columns: repeat(2, 1fr); }
+    .post-list > .post-card:first-child:nth-last-child(odd):not(:only-child) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1120px) {
+    .post-list { grid-template-columns: repeat(3, 1fr); }
+    .post-list:has(> .post-card:last-child:nth-child(3n+1)) > .post-card:first-child { grid-column: 1 / -1; }
+    .post-list:has(> .post-card:last-child:nth-child(3n+2)) > .post-card:first-child { grid-column: span 2; }
   }
   .post-card {
     border: 1px solid var(--line); border-radius: 16px; background: #ffffff;
@@ -57,7 +68,7 @@ const posts = (await getCollection('blog')).sort(
     border-color: rgba(13, 148, 168, 0.35);
   }
   .post-card h2 { font-size: 1.4rem; color: var(--paper); margin: 0.4rem 0 0.6rem; }
-  .post-card p { font-size: 0.97rem; color: #43555f; }
+  .post-card p { font-size: 0.97rem; color: #43555f; max-width: 60ch; } /* the full-width newest post reads like a paragraph */
   .post-date { font-size: 0.65rem; }
   .post-card .card-cta { display: inline-block; margin-top: 1rem; font-size: 0.72rem; letter-spacing: 0.01em; text-transform: none; font-weight: 600; color: var(--cyan); }
 </style>

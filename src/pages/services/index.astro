@@ -4,6 +4,7 @@ import ServiceIcon from '../../components/ServiceIcon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config/site';
 import { SERVICES } from '../../data/services';
+import { evenCols } from '../../lib/grid';
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -28,7 +29,7 @@ const breadcrumb = {
   </section>
   <section>
     <div class="wrap">
-      <div class="card-grid">
+      <div class={`card-grid ${evenCols(SERVICES.length)}`}>
         {SERVICES.map((s) => (
           <a class="card" href={`/services/${s.slug}/`}>
             <ServiceIcon icon={s.icon} />

@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config/site';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
+import { evenCols } from '../lib/grid';
 
 // split the vanity number so the word ("COLD") can be accented
 const vanityParts = SITE.phoneVanity.split('-');
@@ -82,7 +83,7 @@ const faqSchema = {
       <span class="eyebrow">Every kind of refrigeration problem</span>
       <h2>Refrigeration services</h2>
       <p class="section-sub">Each service has its own page covering what the tech does, what tends to cause the failure, and how fast you can be back in temperature.</p>
-      <div class="card-grid">
+      <div class={`card-grid ${evenCols(SERVICES.length)}`}>
         {SERVICES.map((s) => (
           <a class="card" href={`/services/${s.slug}/`}>
             <ServiceIcon icon={s.icon} />
@@ -139,7 +140,7 @@ const faqSchema = {
       <span class="eyebrow">Local techs, local knowledge</span>
       <h2>Serving {SITE.serviceRegion}</h2>
       <p class="section-sub">Brutal summer heat loads, hard-water scale on ice machines, and high-volume kitchens that run their coolers around the clock. Every town here has its own page.</p>
-      <div class="card-grid areas-grid">
+      <div class={`card-grid areas-grid ${evenCols(CITIES.length)}`}>
         {CITIES.map((c) => (
           <a class="card" href={`/areas/${c.slug}/`}>
             <h3>{c.name}</h3>
