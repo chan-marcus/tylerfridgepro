@@ -1,0 +1,49 @@
+<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A walk-in cooler and freezer during a power outage with a timeline: a closed cooler holds safe temperature for about four hours, a full closed freezer for about two days and a half-full one for about one day, and refrigerated food held above 41 degrees too long gets thrown out.">
+  <defs>
+    <radialGradient id="rg" cx="0.28" cy="0" r="0.9">
+      <stop offset="0" stop-color="#2FBDDA" stop-opacity="0.14"/>
+      <stop offset="0.6" stop-color="#0B1520" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B1520"/>
+  <rect width="1200" height="630" fill="url(#rg)"/>
+
+  <g font-family="Inter, -apple-system, Segoe UI, sans-serif">
+    <text x="80" y="92" font-size="34" font-weight="700" fill="#F5F9FB">Power out. Doors shut. How long?</text>
+    <text x="80" y="132" font-size="21" fill="#7C93A6">Safe holding times with the doors kept closed</text>
+
+    <!-- lightning icon -->
+    <path d="M1080 60 l-34 60 h26 l-18 52 l46 -70 h-28 l20 -42 z" fill="#4FD1E9" fill-opacity="0.8"/>
+
+    <!-- axis -->
+    <path d="M300 520 H1120" stroke="#2C4A57" stroke-width="3"/>
+    <g font-size="17" fill="#7C93A6" text-anchor="middle">
+      <path d="M300 512 v16 M470 512 v16 M710 512 v16 M1120 512 v16" stroke="#2C4A57" stroke-width="3"/>
+      <text x="300" y="556">0</text>
+      <text x="470" y="556">4 hours</text>
+      <text x="710" y="556">24 hours</text>
+      <text x="1120" y="556">48 hours</text>
+    </g>
+
+    <!-- cooler -->
+    <text x="80" y="236" font-size="22" font-weight="700" fill="#F5F9FB">Cooler</text>
+    <text x="80" y="262" font-size="16" fill="#7C93A6">closed</text>
+    <rect x="300" y="212" width="170" height="44" rx="8" fill="#4FD1E9" fill-opacity="0.85"/>
+    <text x="490" y="242" font-size="18" fill="#8BE7F5">about 4 hours</text>
+
+    <!-- half full freezer -->
+    <text x="80" y="330" font-size="22" font-weight="700" fill="#F5F9FB">Freezer</text>
+    <text x="80" y="356" font-size="16" fill="#7C93A6">half full</text>
+    <rect x="300" y="306" width="410" height="44" rx="8" fill="#4FD1E9" fill-opacity="0.6"/>
+    <text x="730" y="336" font-size="18" fill="#8BE7F5">about 24 hours</text>
+
+    <!-- full freezer -->
+    <text x="80" y="424" font-size="22" font-weight="700" fill="#F5F9FB">Freezer</text>
+    <text x="80" y="450" font-size="16" fill="#7C93A6">full</text>
+    <rect x="300" y="400" width="820" height="44" rx="8" fill="#4FD1E9" fill-opacity="0.4"/>
+    <text x="1100" y="430" font-size="18" fill="#04222B" text-anchor="end" font-weight="700">about 48 hours</text>
+
+    <rect x="80" y="578" width="1040" height="2" fill="#2C4A57"/>
+    <text x="80" y="612" font-size="18" fill="#F5F9FB">Refrigerated food above 41°F for more than about 4 hours: throw it out.</text>
+  </g>
+</svg>
