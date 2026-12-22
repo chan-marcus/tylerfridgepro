@@ -2,6 +2,7 @@
 title: "Commercial Refrigeration Maintenance Checklist"
 description: "A practical monthly, quarterly, and twice-yearly maintenance checklist for walk-ins, reach-ins, prep tables, and ice machines in hot, humid East Texas kitchens."
 date: 2026-09-16
+category: "Upkeep and Replacement"
 ---
 
 ![A commercial refrigeration maintenance checklist in three columns: monthly tasks for your staff, and quarterly and twice-yearly tasks for a tech](/blog/refrigeration-maintenance-checklist.svg)

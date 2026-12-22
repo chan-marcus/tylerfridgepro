@@ -2,6 +2,7 @@
 title: "Prep Table Not Cold? 5 Reasons Sandwich Units Warm Up"
 description: "If the pans on your sandwich or pizza prep table are running warm, it is usually one of five things. Here is how to spot each one and what you can fix yourself."
 date: 2026-09-20
+category: "Coolers, Cases and Freezers"
 ---
 
 ![A sandwich prep table with five numbered trouble spots: the lid left open, pans overfilled above the rail, blocked airflow, worn door gaskets on the base, and a condenser coil clogged with grease](/blog/prep-table-warm.svg)

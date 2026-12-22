@@ -2,6 +2,7 @@
 title: "Commercial Ice Machine Installation: Getting It Right"
 description: "A bad ice machine install costs you for years in low production and service calls. What sizing, water filtration, drain, clearance, and startup actually require."
 date: 2026-09-02
+category: "Ice Machines"
 ---
 
 ![A commercial ice machine installation diagram showing the filtered water supply, the drain line with an air gap, the electrical connection, and required clearance around the cabinet](/blog/ice-machine-install.svg)

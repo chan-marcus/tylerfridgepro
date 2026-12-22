@@ -2,6 +2,7 @@
 title: "Restaurant Power Outage: What to Keep and Toss"
 description: "When the power goes out, how long your walk-in and freezer stay safe, the temperatures that decide what gets tossed, and how to restart the equipment without damaging it."
 date: 2026-12-02
+category: "Emergencies and Weather"
 ---
 
 ![A walk-in cooler and freezer during a power outage with a timeline: a closed cooler holds safe temperature for about four hours, a full closed freezer for about two days, and anything held above 41 degrees too long gets thrown out](/blog/power-outage-timeline.svg)

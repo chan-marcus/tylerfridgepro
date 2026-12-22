@@ -2,6 +2,7 @@
 title: "Commercial Cooler Running Nonstop: What It Means"
 description: "A cooler or freezer that never shuts off is telling you something. The common causes, which ones you can fix in five minutes, and when the compressor is at risk."
 date: 2026-12-02
+category: "Coolers, Cases and Freezers"
 ---
 
 ![Three reasons a commercial cooler runs nonstop: heat cannot get out because the condenser is dirty or blocked, warm air is getting in through doors, gaskets or hot product, or the system has a fault like an iced coil, low refrigerant or a failed fan](/blog/cooler-running-nonstop.svg)

@@ -2,6 +2,7 @@
 title: "Commercial Freezer Not Freezing? Start Here"
 description: "A walk-in or reach-in freezer that will not hold zero fails in one of three ways. Here is how to tell them apart and what each one points to."
 date: 2026-09-30
+category: "Coolers, Cases and Freezers"
 ---
 
 ![Three ways a commercial freezer fails to hold zero degrees: cold but not cold enough, running nonstop and still warm, or not running at all, each with its likely causes](/blog/freezer-not-freezing.svg)

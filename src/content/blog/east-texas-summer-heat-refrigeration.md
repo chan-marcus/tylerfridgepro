@@ -2,6 +2,7 @@
 title: "Why July Kills More Coolers Than Any Other Month in East Texas"
 description: "Triple-digit heat doesn't break refrigeration at random. It finds the dirty coil, the tired gasket, and the marginal compressor. Here's how to find them first."
 date: 2026-07-17
+category: "Emergencies and Weather"
 ---
 
 ![A rooftop condensing unit baking under the East Texas summer sun with the temperature in triple digits](/blog/summer-heat-condenser.svg)

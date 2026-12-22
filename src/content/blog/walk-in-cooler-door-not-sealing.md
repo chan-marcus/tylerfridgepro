@@ -2,6 +2,7 @@
 title: "Walk-In Cooler Door Not Sealing: Where It Leaks"
 description: "A walk-in door that does not seal costs you temperature, ice and money. How to find the leak, from gaskets to sagging hinges to a failed heater wire on freezer doors."
 date: 2026-12-02
+category: "Walk-Ins"
 ---
 
 ![Where a walk-in door leaks: the gasket when it is torn, flattened or stiff; the hinges and closer when the door sags or will not close on its own; and on freezers, the heater wire in the frame and the sweep at the floor, which show up as frost and a gap](/blog/walk-in-door-leaks.svg)

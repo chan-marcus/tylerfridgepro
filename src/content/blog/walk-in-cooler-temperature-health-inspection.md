@@ -2,6 +2,7 @@
 title: "Walk-In Cooler Temperature: What Inspectors Check"
 description: "Cold holding has one hard line at 41°F. Here is where to measure, why afternoon drift fails inspections, and what to do when your walk-in will not hold the number."
 date: 2026-08-12
+category: "Walk-Ins"
 ---
 
 ![A temperature scale showing the freezer zone, the safe cooler range of 33 to 41 degrees, and the danger zone above 41 degrees where food safety violations begin](/blog/cooler-temperature-zones.svg)

@@ -2,6 +2,7 @@
 title: "Why Your Ice Machine Makes Cloudy Cubes (and What Hard Water Has to Do With It)"
 description: "Thin, cloudy, or slow-forming ice is almost never a dying machine. Around Tyler it's usually scale. Here's what's happening and how to keep production up."
 date: 2026-06-20
+category: "Ice Machines"
 ---
 
 ![A commercial ice machine beside two ice cubes, one clear and one cloudy from mineral scale](/blog/ice-machine-scale.svg)

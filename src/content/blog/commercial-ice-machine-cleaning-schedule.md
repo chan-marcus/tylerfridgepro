@@ -2,6 +2,7 @@
 title: "Commercial Ice Machine Cleaning: How Often and How"
 description: "How often to clean a commercial ice machine, how descaling differs from sanitizing, and what Tyler restaurants should check in between."
 date: 2026-12-21
+category: "Ice Machines"
 ---
 
 ![Three levels of ice machine care: every day, keep the scoop clean and the bin door shut; every month, wipe the bin, check for slime and clean the air filter; at least twice a year, descale and sanitize the whole machine](/blog/ice-machine-cleaning-schedule.svg)

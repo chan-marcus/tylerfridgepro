@@ -2,6 +2,7 @@
 title: "Ice Machine Not Making Ice? Find the Stage That Stopped"
 description: "An ice machine makes every batch in four stages. Knowing which one it stops at turns a mystery breakdown into a short list for your refrigeration tech."
 date: 2026-10-07
+category: "Ice Machines"
 ---
 
 ![The four stages of an ice machine cycle, water fill, freeze, harvest, and bin, with what fails at each stage](/blog/ice-machine-no-ice.svg)

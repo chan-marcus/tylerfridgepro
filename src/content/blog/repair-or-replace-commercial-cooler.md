@@ -2,6 +2,7 @@
 title: "Repair or Replace a Commercial Cooler? How to Decide"
 description: "A big repair quote on an aging cooler is a real decision. Five factors settle it: age, repair cost, refrigerant, breakdown history, and what it costs to run."
 date: 2026-09-09
+category: "Upkeep and Replacement"
 ---
 
 ![A decision chart for a commercial cooler with five factors, each running from leans repair to leans replace: equipment age, repair cost against a new unit, refrigerant type, breakdown history, and energy use](/blog/repair-or-replace-cooler.svg)

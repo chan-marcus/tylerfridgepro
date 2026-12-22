@@ -2,6 +2,7 @@
 title: "5 Reasons Your Reach-In Cooler Stops Holding Temp"
 description: "Reach-ins fail more often than walk-ins because they work harder. Here are the five faults behind most warm reach-in coolers and prep tables, in the order to check them."
 date: 2026-08-26
+category: "Coolers, Cases and Freezers"
 ---
 
 ![A reach-in cooler with five numbered failure points labeled: door gasket, condenser coil behind the kick plate, evaporator fan, thermostat controls, and the drain](/blog/reach-in-failure-points.svg)

@@ -2,6 +2,7 @@
 title: "Walk-In Cooler Warming Up? Your First-Hour Checklist"
 description: "The walk-in is climbing above 41°F and there's product on the line. Here's exactly what to do in the first hour to protect your inventory and your health rating."
 date: 2026-07-08
+category: "Walk-Ins"
 ---
 
 ![A walk-in cooler beside a temperature readout showing it has drifted above the safe range](/blog/walk-in-first-hour.svg)

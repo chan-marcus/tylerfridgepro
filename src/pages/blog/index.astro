@@ -1,74 +1,268 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config/site';
+import { CATEGORIES, MOST_READ } from '../../data/blog';
 import { getCollection } from 'astro:content';
+import { sentences } from '../../lib/text';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const WORDS_PER_MINUTE = 225;
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id))
+  .map((p) => {
+    const slug = p.id.replace(/\.md$/, '');
+    const words = (p.body ?? '').split(/\s+/).filter(Boolean).length;
+    return {
+      ...p.data,
+      slug,
+      href: `/blog/${slug}/`,
+      thumb: `/blog/thumbs/${slug}.svg`,
+      iso: p.data.date.toISOString().slice(0, 10),
+      day: p.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }),
+      minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+      search: [p.data.title, p.data.description, p.data.category].join(' ').toLowerCase()
+    };
+  });
+const [featured] = posts;
+const topics = CATEGORIES
+  .map((name) => ({ name, count: posts.filter((p) => p.category === name).length }))
+  .filter((t) => t.count > 0);
+const mostRead = MOST_READ.map((slug) => {
+  const post = posts.find((p) => p.slug === slug);
+  if (!post) throw new Error(`MOST_READ names a post that does not exist: ${slug}`);
+  return post;
+});
 ---
-<Base
-  title={`${SITE.brand} | Refrigeration Guides`}
-  description="Guides for East Texas business owners: keeping walk-in coolers, freezers, and ice machines running, and what to do the moment one quits."
->
-  <section class="page-hero" style="background-image:url(/generated/page-blog.svg);background-size:cover;background-position:center;">
+
+<Base title={`${SITE.brand} | Refrigeration Guides`} description="Guides for East Texas business owners: keeping walk-in coolers, freezers, and ice machines running, and what to do the moment one quits.">
+  <section class="mag">
     <div class="wrap">
-      <span class="badge">Guides</span>
-      <h1>Read now or read warm</h1>
-      <p class="lede">Answers for East Texas operators, best read before you need them and still useful after.</p>
-    </div>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="post-list">
-        {posts.map((post) => (
-          <a class="post-card" href={`/blog/${post.slug}/`}>
-            <p class="mono post-date">{post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).toUpperCase()}</p>
-            <h2>{post.data.title}</h2>
-            <p>{post.data.description}</p>
-            <span class="card-cta mono">Read guide &rarr;</span>
-          </a>
-        ))}
+      <header class="mag-head">
+        <h1>Read now or read warm</h1>
+        <p>Answers for East Texas operators, best read before you need them and still useful after.</p>
+      </header>
+
+      <article class="feat" data-featured>
+        <a class="feat-pic" href={featured.href} tabindex="-1" aria-hidden="true">
+          <img src={featured.thumb} alt="" width="720" height="480" />
+        </a>
+        <div class="feat-text">
+          <div class="meta"><span class="topic">{featured.category}</span><time datetime={featured.iso}>{featured.day}</time></div>
+          <h2><a href={featured.href}>{sentences(featured.title).map((x) => <span class="sent">{x}</span>)}</a></h2>
+          <p>{featured.description}</p>
+          <a class="more" href={featured.href} aria-label={`Read the guide: ${featured.title}`}>Read the guide <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <div class="mag-cols">
+        <div class="mag-main">
+          <div class="list-head">
+            <h2 id="list-title" data-list-title>Latest guides</h2>
+            <span class="count" role="status" data-count></span>
+          </div>
+          <ul class="rows" aria-labelledby="list-title">
+            {posts.map((p) => (
+              <li class="row" data-topic={p.category} data-search={p.search} data-is-featured={p === featured ? '' : undefined} hidden={p === featured}>
+                <a href={p.href}>
+                  <span class="row-pic"><img src={p.thumb} alt="" width="720" height="480" loading="lazy" /></span>
+                  <div class="row-text">
+                    <div class="meta"><span class="topic">{p.category}</span><time datetime={p.iso}>{p.day}</time></div>
+                    <h3>{sentences(p.title).map((x) => <span class="sent">{x}</span>)}</h3>
+                    <p>{p.description}</p>
+                    <span class="read">{p.minutes} min read</span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="none" data-none hidden>
+            <h3>No guides match that</h3>
+            <p>Try a shorter word, such as ice, door or frost.</p>
+            <button type="button" data-clear>Show all guides</button>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Find a guide" data-side>
+          <div class="side-find">
+            <form class="find" role="search" action="/blog/" data-find>
+              <label class="vh" for="q">Search the guides</label>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="q" name="q" type="search" placeholder="Search the guides" autocomplete="off" />
+            </form>
+            <h2 class="side-h">Topics</h2>
+            <ul class="topics">
+              <li><a href="/blog/" data-pick="" aria-current="true"><span>All guides</span><span class="n">{posts.length}</span></a></li>
+              {topics.map((t) => (
+                <li><a href={`/blog/?topic=${encodeURIComponent(t.name)}`} data-pick={t.name}><span>{t.name}</span><span class="n">{t.count}</span></a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="side-more">
+            <h2 class="side-h">Most Read</h2>
+            <ol class="most">
+              {mostRead.map((p) => <li><a href={p.href}>{sentences(p.title).map((x) => <span class="sent">{x}</span>)}</a></li>)}
+            </ol>
+            <div class="cta">
+              <h2>Cooler down right now?</h2>
+              <p>Call and tell us what it is doing.</p>
+              <a class="btn-call" href={`tel:${SITE.phone}`}>Call {SITE.phoneDisplay}</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
-  <CtaBand />
 </Base>
 
+<script>
+  // Search and topic filters. Both live in the address (?topic=, ?q=), so a
+  // filtered view can be linked to and the back button works.
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const rows = [...document.querySelectorAll<HTMLElement>('.row')];
+  const picks = [...document.querySelectorAll<HTMLAnchorElement>('[data-pick]')];
+  const input = $<HTMLInputElement>('#q');
+  const feat = $<HTMLElement>('[data-featured]');
+  const none = $<HTMLElement>('[data-none]');
+  const count = $<HTMLElement>('[data-count]');
+  const title = $<HTMLElement>('[data-list-title]');
+
+  function show() {
+    const params = new URLSearchParams(location.search);
+    const asked = params.get('topic') ?? '';
+    const topic = picks.some((p) => p.dataset.pick === asked) ? asked : '';
+    const q = params.get('q') ?? '';
+    if (input.value.trim() !== q) input.value = q;
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const filtered = Boolean(topic || words.length);
+    let n = 0;
+    for (const row of rows) {
+      const hit = (!topic || row.dataset.topic === topic) && words.every((w) => row.dataset.search!.includes(w));
+      // The featured post is already at the top until a filter hides it there.
+      row.hidden = !hit || (!filtered && 'isFeatured' in row.dataset);
+      if (!row.hidden) n++;
+    }
+    feat.hidden = filtered;
+    none.hidden = n > 0;
+    title.textContent = topic || (words.length ? 'Search results' : 'Latest guides');
+    count.textContent = filtered ? `${n} ${n === 1 ? 'guide' : 'guides'}` : '';
+    for (const p of picks) {
+      if (p.dataset.pick === topic) p.setAttribute('aria-current', 'true');
+      else p.removeAttribute('aria-current');
+    }
+  }
+  function go(change: Record<string, string>, push: boolean) {
+    const url = new URL(location.href);
+    for (const [k, v] of Object.entries(change)) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    history[push ? 'pushState' : 'replaceState'](null, '', url);
+    show();
+  }
+  // After a pick, bring the top of the list into view if it has scrolled away.
+  function toList() {
+    if (title.getBoundingClientRect().top < 80) title.scrollIntoView();
+  }
+  picks.forEach((p) => p.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    go({ topic: p.dataset.pick! }, true);
+    toList();
+  }));
+  input.addEventListener('input', () => go({ q: input.value.trim() }, false));
+  $<HTMLFormElement>('[data-find]').addEventListener('submit', (e) => { e.preventDefault(); input.blur(); toList(); });
+  $('[data-clear]').addEventListener('click', () => { go({ q: '', topic: '' }, true); input.focus(); });
+  addEventListener('popstate', show);
+  show();
+
+  // Keep the whole sidebar reachable: when it is taller than the window, it
+  // sticks by its bottom edge instead of its top.
+  const side = $<HTMLElement>('[data-side]');
+  const stick = () => side.style.setProperty('--stick', `${Math.min(92, innerHeight - side.offsetHeight - 24)}px`);
+  new ResizeObserver(stick).observe(side);
+  addEventListener('resize', stick);
+</script>
+
 <style>
-  .lede { max-width: 58ch; margin-top: 1rem; font-size: 1.1rem; }
-  .post-list {
-    margin-top: 2.5rem;
-    display: grid;
-    gap: 1.4rem;
-    grid-template-columns: 1fr;
-    align-items: start;
+  [hidden] { display: none !important; }
+  .mag { --line: #E4EAEE; --ink: #0B1B26; --panel: #0B1520; --panel-text: #9DB3C2; --slate-deep: #51697A; --accent: var(--primary); --accent-deep: #0A7189; --accent-soft: #D2F0F7; --display: var(--font-display); --r: 14px; --r-sm: 10px; background: #fff; color: var(--ink); padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6.5rem); }
+  .mag h1, .mag h2, .mag h3 { color: var(--ink); font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+  .mag a { text-decoration: none; }
+  .mag li { margin: 0; }
+  .sent { display: block; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .mag-head { padding-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .mag-head h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
+  .mag-head p { max-width: 44em; color: var(--slate-deep); margin-top: 0.5rem; }
+
+  .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; font-size: 0.82rem; line-height: 1.4; color: var(--slate-deep); }
+  .meta > * { white-space: nowrap; }
+  .topic { color: var(--accent-deep); font-weight: 700; }
+
+  .feat { display: grid; gap: 1.5rem; padding-bottom: clamp(2rem, 4.5vw, 3.5rem); border-bottom: 1px solid var(--line); }
+  .feat-pic, .row-pic { display: block; overflow: hidden; border-radius: var(--r); background: var(--panel); line-height: 0; }
+  .feat-pic img, .row-pic img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .feat:hover .feat-pic img, .row a:hover .row-pic img { transform: scale(1.04); }
+  .feat-text h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.08; margin: 0.8rem 0 1rem; }
+  .feat-text h2 a { color: inherit; transition: color 0.2s ease; }
+  .feat-text h2 a:hover { color: var(--accent-deep); }
+  .feat-text p { color: var(--slate-deep); }
+  .more { display: inline-block; margin-top: 1.3rem; padding-bottom: 2px; font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--accent); white-space: nowrap; }
+  .more span { display: inline-block; transition: transform 0.25s ease; }
+  .more:hover span { transform: translateX(5px); }
+
+  .mag-cols { display: grid; gap: 2.25rem; padding-top: clamp(2rem, 4vw, 3rem); }
+  .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .list-head h2 { font-size: 1.5rem; scroll-margin-top: 100px; }
+  .count { font-size: 0.9rem; color: var(--slate-deep); white-space: nowrap; }
+
+  .rows, .topics, .most { list-style: none; padding: 0; }
+  .row { border-bottom: 1px solid var(--line); }
+  .row a { display: grid; grid-template-columns: 6.6rem 1fr; gap: 1.1rem; padding: 1.5rem 0; color: inherit; align-items: start; }
+  .row h3 { font-size: 1.2rem; line-height: 1.2; margin: 0.4rem 0 0; transition: color 0.2s ease; }
+  .row a:hover h3 { color: var(--accent-deep); }
+  .row p { color: var(--slate-deep); font-size: 0.97rem; line-height: 1.55; margin-top: 0.5rem; }
+  .read { display: block; margin-top: 0.6rem; font-size: 0.82rem; color: var(--slate-deep); }
+
+  .none { padding: 2.5rem 0; }
+  .none p { color: var(--slate-deep); margin-top: 0.4rem; }
+  .none button { margin-top: 1.1rem; font: inherit; font-weight: 700; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0.55rem 1rem; cursor: pointer; transition: border-color 0.2s ease; }
+  .none button:hover { border-color: var(--accent); }
+
+  /* One column: search and topics come before the list, the rest after it. */
+  .side { display: contents; }
+  .side-find { order: -1; }
+  .find { position: relative; }
+  .find svg { position: absolute; left: 0.9rem; top: 50%; translate: 0 -50%; color: var(--slate-deep); pointer-events: none; }
+  .find input { width: 100%; font: inherit; font-size: max(16px, 1rem); color: var(--ink); background: #fff; border: 1px solid #8b918a; border-radius: var(--r-sm); padding: 0.65rem 0.8rem 0.65rem 2.6rem; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .find input::placeholder { color: var(--slate-deep); opacity: 1; }
+  .find input:focus { outline: none; border-color: var(--accent-deep); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .side-h { font-size: 1.12rem; margin: 1.1rem 0 0.2rem; }
+  .side-more .side-h { margin-top: 0; }
+  .topics a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; color: var(--ink); border-bottom: 1px solid var(--line); font-size: 0.95rem; line-height: 1.4; transition: color 0.2s ease, padding-left 0.2s ease; }
+  .topics a > span { white-space: nowrap; }
+  .topics a:hover { color: var(--accent-deep); padding-left: 0.3rem; }
+  .topics a[aria-current] { font-weight: 700; color: var(--accent-deep); }
+  .n { color: var(--slate-deep); font-variant-numeric: tabular-nums; font-weight: 400; }
+  .most { counter-reset: r; }
+  .most li { counter-increment: r; border-bottom: 1px solid var(--line); }
+  .most li:last-child { border-bottom: 0; }
+  .most a { display: block; position: relative; padding: 0.34rem 0 0.34rem 2rem; color: var(--ink); font-weight: 600; font-size: 0.9rem; line-height: 1.27; transition: color 0.2s ease; }
+  .most a::before { content: counter(r); position: absolute; left: 0; font-family: var(--display); font-weight: 900; font-size: 1.25rem; line-height: 1.15; color: var(--accent-deep); }
+  .most .sent { text-wrap: balance; }
+  .most a:hover { color: var(--accent-deep); }
+  .cta { margin-top: 0.7rem; padding: 1rem 1.1rem 1.1rem; background: var(--panel); border-radius: var(--r); }
+  .mag .cta h2 { color: #fff; font-size: 1.35rem; }
+  .cta p { color: var(--panel-text); font-size: 0.95rem; line-height: 1.5; margin-top: 0.4rem; }
+  .cta .btn-call { display: block; text-align: center; margin-top: 0.8rem; padding: 0.8rem 0.8rem 0.65rem; }
+
+  @media (min-width: 640px) {
+    .row a { grid-template-columns: 13rem 1fr; gap: 1.6rem; padding: 1.8rem 0; }
+    .row h3 { font-size: 1.4rem; }
   }
-  /* Rows always end full (even card grids): when the count doesn't divide,
-     the newest post takes the leftover space, full width or two columns. */
-  @media (min-width: 750px) and (max-width: 1119.98px) {
-    .post-list { grid-template-columns: repeat(2, 1fr); }
-    .post-list > .post-card:first-child:nth-last-child(odd):not(:only-child) { grid-column: 1 / -1; }
+  @media (min-width: 760px) {
+    .feat { grid-template-columns: 1.15fr 1fr; gap: clamp(1.75rem, 4vw, 3.25rem); align-items: center; }
   }
-  @media (min-width: 1120px) {
-    .post-list { grid-template-columns: repeat(3, 1fr); }
-    .post-list:has(> .post-card:last-child:nth-child(3n+1)) > .post-card:first-child { grid-column: 1 / -1; }
-    .post-list:has(> .post-card:last-child:nth-child(3n+2)) > .post-card:first-child { grid-column: span 2; }
+  @media (min-width: 960px) {
+    .mag-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+    .side { display: block; position: sticky; top: var(--stick, 92px); }
+    .side-more .side-h { margin-top: 1.1rem; }
   }
-  .post-card {
-    border: 1px solid var(--line); border-radius: 16px; background: #ffffff;
-    padding: 1.8rem; text-decoration: none; display: block;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .post-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-    border-color: rgba(13, 148, 168, 0.35);
-  }
-  .post-card h2 { font-size: 1.4rem; color: var(--paper); margin: 0.4rem 0 0.6rem; }
-  .post-card p { font-size: 0.97rem; color: #43555f; max-width: 60ch; } /* the full-width newest post reads like a paragraph */
-  .post-date { font-size: 0.65rem; }
-  .post-card .card-cta { display: inline-block; margin-top: 1rem; font-size: 0.72rem; letter-spacing: 0.01em; text-transform: none; font-weight: 600; color: var(--cyan); }
 </style>

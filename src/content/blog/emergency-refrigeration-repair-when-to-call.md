@@ -2,6 +2,7 @@
 title: "Emergency Refrigeration Repair: What Can't Wait"
 description: "Which refrigeration problems need a tech tonight and which can wait until morning, plus what to check, what to tell dispatch, and how to save your stock."
 date: 2026-12-21
+category: "Emergencies and Weather"
 ---
 
 ![Three levels of urgency for a refrigeration problem: call now if a cooler is above 41 degrees, a freezer is thawing or a breaker keeps tripping; call today if the temperature is creeping up or ice is spreading; and book a visit for noise, worn gaskets or a small leak](/blog/refrigeration-call-urgency.svg)

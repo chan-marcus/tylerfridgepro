@@ -2,6 +2,7 @@
 title: "Why Your Display Case Fogs Up (And How to Stop It)"
 description: "Foggy or sweating glass on a commercial display case is a fixable fault, not a quirk. Here are the four usual causes and what East Texas humidity has to do with it."
 date: 2026-08-05
+category: "Coolers, Cases and Freezers"
 ---
 
 ![A two-door refrigerated display case, one door fogged over with condensation and the other clear, showing product inside](/blog/display-case-fogging.svg)

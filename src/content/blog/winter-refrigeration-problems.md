@@ -2,6 +2,7 @@
 title: "Winter Refrigeration Problems in East Texas"
 description: "Cold weather causes its own refrigeration failures. Low head pressure, frozen drain lines, iced coils, and stiff gaskets all show up once the temperature drops."
 date: 2026-10-20
+category: "Emergencies and Weather"
 ---
 
 ![An outdoor condensing unit in cold weather with four winter problems labeled: ice on the coil, low head pressure, stiff door gaskets, and a frozen drain line](/blog/winter-refrigeration.svg)

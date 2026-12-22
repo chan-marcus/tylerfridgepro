@@ -2,6 +2,7 @@
 title: "Display Case Not Cooling? What to Check First"
 description: "A deli case, open merchandiser or glass-door cooler running warm? Check loading, airflow, coils and defrost in order, and know when to pull the product."
 date: 2026-12-21
+category: "Coolers, Cases and Freezers"
 ---
 
 ![What to check when a display case is warm: first loading, with product below the load line and off the vents; then airflow, with fans running and no draft from a door or air vent; then the coils, with the condenser clean and no ice on the evaporator](/blog/display-case-warm-checks.svg)

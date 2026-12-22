@@ -2,6 +2,7 @@
 title: "Cooler Making Noise? What Each Sound Means"
 description: "Rattling, squealing, clicking, hissing, or banging. Each noise from a commercial cooler points somewhere different, and one of them means stop and call."
 date: 2026-10-14
+category: "Coolers, Cases and Freezers"
 ---
 
 ![Five noises a commercial cooler makes and what each one usually means: rattling, squealing, rapid clicking, hissing, and banging](/blog/cooler-noises.svg)

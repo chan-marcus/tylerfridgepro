@@ -2,6 +2,7 @@
 title: "Frost Taking Over Your Walk-In Freezer? Here's What the Ice Is Telling You"
 description: "A little frost is normal. Ice on the ceiling, a buried coil, or a frozen floor is a message. Here's how to read the frost map before it becomes a breakdown."
 date: 2026-07-14
+category: "Walk-Ins"
 ---
 
 ![Frost map of a walk-in freezer interior showing ice at the door, on the evaporator coil, and on the floor](/blog/freezer-frost-map.svg)

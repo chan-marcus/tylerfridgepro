@@ -2,6 +2,7 @@
 title: "Why Your Commercial Cooler Is Leaking Water"
 description: "Water pooling around a cooler is almost always a drain problem, not a leaking box. Here are the five real causes, what you can clear yourself, and when to call a tech."
 date: 2026-08-19
+category: "Coolers, Cases and Freezers"
 ---
 
 ![Cutaway of a walk-in cooler showing condensate forming on the evaporator coil, running to the drain pan, hitting a clogged drain line, and overflowing as water on the floor](/blog/cooler-water-leak.svg)
